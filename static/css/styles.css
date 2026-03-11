@@ -1,0 +1,588 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/icon?family=Material+Icons");
+
+:root {
+    /* Base colors */
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --bg-tertiary: #252525;
+    
+    /* Expanded neon color palette */
+    --neon-primary: #00ffff;
+    --neon-primary-dim: rgba(0, 255, 255, 0.6);
+    --neon-primary-glow: rgba(0, 255, 255, 0.2);
+    
+    --neon-secondary: #ff00ff;
+    --neon-secondary-dim: rgba(255, 0, 255, 0.6);
+    --neon-secondary-glow: rgba(255, 0, 255, 0.2);
+    
+    --neon-accent: #ffff00;
+    --neon-accent-dim: rgba(255, 255, 0, 0.6);
+    --neon-accent-glow: rgba(255, 255, 0, 0.2);
+    
+    --neon-green: #39ff14;
+    --neon-green-dim: rgba(57, 255, 20, 0.6);
+    --neon-green-glow: rgba(57, 255, 20, 0.2);
+    
+    --neon-orange: #ff9900;
+    --neon-orange-dim: rgba(255, 153, 0, 0.6);
+    --neon-orange-glow: rgba(255, 153, 0, 0.2);
+    
+    --neon-purple: #bf00ff;
+    --neon-purple-dim: rgba(191, 0, 255, 0.6);
+    --neon-purple-glow: rgba(191, 0, 255, 0.2);
+    
+    /* Text colors */
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --text-tertiary: #808080;
+    
+    /* Animation timing */
+    --calendar-day-height: 60px;
+    --calendar-day-expanded-height: 200px;
+    --calendar-transition-time: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Decorative neon elements in background */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 20%, var(--neon-primary-glow) 0%, transparent 15%),
+        radial-gradient(circle at 90% 80%, var(--neon-secondary-glow) 0%, transparent 15%),
+        radial-gradient(circle at 80% 10%, var(--neon-purple-glow) 0%, transparent 10%),
+        radial-gradient(circle at 30% 90%, var(--neon-green-glow) 0%, transparent 10%),
+        radial-gradient(circle at 70% 50%, var(--neon-orange-glow) 0%, transparent 8%),
+        radial-gradient(circle at 20% 60%, var(--neon-accent-glow) 0%, transparent 12%);
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Flower shapes - more subtle */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 85% 15%, var(--neon-purple-glow) 0%, transparent 6%),
+        radial-gradient(circle at 82% 12%, var(--neon-purple-glow) 0%, transparent 4%),
+        radial-gradient(circle at 88% 12%, var(--neon-purple-glow) 0%, transparent 4%),
+        radial-gradient(circle at 85% 9%, var(--neon-purple-glow) 0%, transparent 4%),
+        
+        radial-gradient(circle at 15% 85%, var(--neon-green-glow) 0%, transparent 6%),
+        radial-gradient(circle at 12% 82%, var(--neon-green-glow) 0%, transparent 4%),
+        radial-gradient(circle at 18% 82%, var(--neon-green-glow) 0%, transparent 4%),
+        radial-gradient(circle at 15% 79%, var(--neon-green-glow) 0%, transparent 4%),
+        
+        radial-gradient(circle at 75% 75%, var(--neon-orange-glow) 0%, transparent 6%),
+        radial-gradient(circle at 72% 72%, var(--neon-orange-glow) 0%, transparent 4%),
+        radial-gradient(circle at 78% 72%, var(--neon-orange-glow) 0%, transparent 4%),
+        radial-gradient(circle at 75% 69%, var(--neon-orange-glow) 0%, transparent 4%);
+    opacity: 0.2;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.neon-text {
+    background: linear-gradient(90deg, var(--neon-purple) 0%, var(--neon-primary) 50%, var(--neon-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 5px var(--neon-primary-glow),
+                 0 0 10px var(--neon-primary-glow),
+                 0 0 20px var(--neon-primary-glow);
+    animation: neonPulse 4s infinite alternate;
+}
+
+@keyframes neonPulse {
+    0% {
+        filter: brightness(0.8);
+    }
+    100% {
+        filter: brightness(1.2);
+    }
+}
+
+.neon-input {
+    background: var(--bg-secondary) !important;
+    border: 2px solid var(--neon-primary) !important;
+    color: var(--text-primary) !important;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 3px var(--neon-primary-glow);
+}
+
+.neon-input:focus {
+    box-shadow: 0 0 10px var(--neon-primary), 0 0 15px var(--neon-primary-glow) !important;
+    outline: none !important;
+    border-color: var(--neon-primary) !important;
+}
+
+.btn-neon {
+    background: transparent;
+    border: 2px solid var(--neon-primary);
+    color: var(--neon-primary);
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px var(--neon-primary-glow);
+    box-shadow: 0 0 5px var(--neon-primary-glow);
+}
+
+.btn-neon:hover {
+    background: var(--neon-primary);
+    color: var(--bg-primary);
+    box-shadow: 0 0 10px var(--neon-primary), 0 0 15px var(--neon-primary-glow);
+    transform: translateY(-2px);
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.task-item {
+    background: var(--bg-secondary);
+    border: 1px solid var(--neon-primary-dim);
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 3px var(--neon-primary-glow);
+}
+
+.task-item:hover {
+    box-shadow: 0 0 10px var(--neon-primary-dim), 0 0 15px var(--neon-primary-glow);
+    border-color: var(--neon-primary);
+    transform: translateY(-2px);
+}
+
+.task-item.completed {
+    border-color: var(--neon-purple);
+    opacity: 0.7;
+    box-shadow: 0 0 5px var(--neon-purple-glow);
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+}
+
+.task-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.task-actions button {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.task-actions button:hover {
+    color: var(--neon-primary);
+    transform: scale(1.1);
+    text-shadow: 0 0 5px var(--neon-primary-glow);
+}
+
+/* Weekly planner styles */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.calendar-day {
+    background: rgba(30, 30, 30, 0.8);
+    border: 1px solid var(--neon-primary-dim);
+    border-radius: 8px;
+    padding: 1rem;
+    position: relative;
+    height: var(--calendar-day-height);
+    overflow: hidden;
+    transition: all var(--calendar-transition-time) ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 5px var(--neon-primary-glow);
+    backdrop-filter: blur(5px);
+}
+
+.calendar-day:nth-child(3n+1) {
+    border-color: var(--neon-primary-dim);
+    box-shadow: 0 0 5px var(--neon-primary-glow);
+}
+
+.calendar-day:nth-child(3n+2) {
+    border-color: var(--neon-primary-dim);
+    box-shadow: 0 0 5px var(--neon-primary-glow);
+}
+
+.calendar-day:nth-child(3n+3) {
+    border-color: var(--neon-primary-dim);
+    box-shadow: 0 0 5px var(--neon-primary-glow);
+}
+
+.calendar-day:hover {
+    box-shadow: 0 0 12px var(--neon-primary);
+    border-color: var(--neon-primary);
+    transform: translateY(-4px) scale(1.03);
+    background-color: rgba(37, 37, 37, 0.9);
+}
+
+.calendar-day:nth-child(3n+1):hover {
+    box-shadow: 0 0 12px var(--neon-primary);
+    border-color: var(--neon-primary);
+}
+
+.calendar-day:nth-child(3n+2):hover {
+    box-shadow: 0 0 12px var(--neon-primary);
+    border-color: var(--neon-primary);
+}
+
+.calendar-day:nth-child(3n+3):hover {
+    box-shadow: 0 0 12px var(--neon-primary);
+    border-color: var(--neon-primary);
+}
+
+.calendar-day.selected {
+    background-color: rgba(30, 30, 30, 0.9);
+    box-shadow: 0 0 15px var(--neon-primary), 0 0 25px var(--neon-primary-glow);
+    height: var(--calendar-day-expanded-height);
+    grid-column: span 3;
+    border-color: var(--neon-primary);
+    transform: none;
+    backdrop-filter: blur(10px);
+}
+
+.calendar-day.selected:nth-child(3n+1) {
+    box-shadow: 0 0 15px var(--neon-primary), 0 0 25px var(--neon-primary-glow);
+    border-color: var(--neon-primary);
+}
+
+.calendar-day.selected:nth-child(3n+2) {
+    box-shadow: 0 0 15px var(--neon-primary), 0 0 25px var(--neon-primary-glow);
+    border-color: var(--neon-primary);
+}
+
+.calendar-day.selected:nth-child(3n+3) {
+    box-shadow: 0 0 15px var(--neon-primary), 0 0 25px var(--neon-primary-glow);
+    border-color: var(--neon-primary);
+}
+
+.calendar-day .collapse-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--neon-primary);
+    color: var(--bg-primary);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    opacity: 0;
+    transform: scale(0);
+    transition: all var(--calendar-transition-time) ease;
+    z-index: 10;
+    box-shadow: 0 0 5px var(--neon-primary);
+}
+
+.calendar-day:nth-child(3n+1) .collapse-button {
+    background-color: var(--neon-primary);
+    box-shadow: 0 0 5px var(--neon-primary);
+}
+
+.calendar-day:nth-child(3n+2) .collapse-button {
+    background-color: var(--neon-primary);
+    box-shadow: 0 0 5px var(--neon-primary);
+}
+
+.calendar-day:nth-child(3n+3) .collapse-button {
+    background-color: var(--neon-primary);
+    box-shadow: 0 0 5px var(--neon-primary);
+}
+
+.calendar-day.selected .collapse-button {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.calendar-day .collapse-button:hover {
+    background-color: var(--neon-secondary);
+    color: var(--bg-primary);
+    box-shadow: 0 0 8px var(--neon-secondary), 0 0 15px var(--neon-secondary-glow);
+    transform: scale(1.1) rotate(90deg);
+}
+
+.calendar-header {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, var(--neon-primary-dim), var(--neon-primary), var(--neon-primary-dim));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 10px var(--neon-primary-glow);
+    letter-spacing: 1px;
+    animation: gradientShift 4s linear infinite;
+    background-size: 300% 100%;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.calendar-day .day-number {
+    font-weight: bold;
+    color: var(--neon-primary);
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    font-size: 1.2rem;
+    transition: all var(--calendar-transition-time) ease;
+    text-shadow: 0 0 5px var(--neon-primary-glow);
+}
+
+.calendar-day:nth-child(3n+1) .day-number {
+    color: var(--neon-primary);
+    text-shadow: 0 0 5px var(--neon-primary-glow);
+}
+
+.calendar-day:nth-child(3n+2) .day-number {
+    color: var(--neon-primary);
+    text-shadow: 0 0 5px var(--neon-primary-glow);
+}
+
+.calendar-day:nth-child(3n+3) .day-number {
+    color: var(--neon-primary);
+    text-shadow: 0 0 5px var(--neon-primary-glow);
+}
+
+.calendar-day:hover .day-number {
+    color: var(--neon-secondary);
+    text-shadow: 0 0 8px var(--neon-secondary);
+    transform: scale(1.1);
+}
+
+.calendar-day.selected .day-number {
+    color: var(--neon-primary);
+    text-shadow: 0 0 8px var(--neon-primary);
+    transform: scale(1.2);
+}
+
+.calendar-day.selected:nth-child(3n+1) .day-number {
+    color: var(--neon-primary);
+    text-shadow: 0 0 8px var(--neon-primary);
+}
+
+.calendar-day.selected:nth-child(3n+2) .day-number {
+    color: var(--neon-primary);
+    text-shadow: 0 0 8px var(--neon-primary);
+}
+
+.calendar-day.selected:nth-child(3n+3) .day-number {
+    color: var(--neon-primary);
+    text-shadow: 0 0 8px var(--neon-primary);
+}
+
+.calendar-day .task-preview {
+    position: absolute;
+    left: 3rem;
+    top: 1rem;
+    right: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-secondary);
+    transition: all var(--calendar-transition-time) ease;
+}
+
+.calendar-day:hover .task-preview {
+    color: var(--text-primary);
+    text-shadow: 0 0 2px var(--text-primary);
+}
+
+.calendar-day.selected .task-preview {
+    opacity: 0;
+}
+
+.calendar-day .task-count {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    background-color: var(--neon-primary);
+    color: var(--bg-primary);
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.1rem 0.5rem;
+    border-radius: 10px;
+    min-width: 1.5rem;
+    text-align: center;
+    transition: all var(--calendar-transition-time) ease;
+    box-shadow: 0 0 3px var(--neon-primary);
+}
+
+.calendar-day:nth-child(3n+1) .task-count {
+    background-color: var(--neon-primary);
+    box-shadow: 0 0 3px var(--neon-primary);
+}
+
+.calendar-day:nth-child(3n+2) .task-count {
+    background-color: var(--neon-primary);
+    box-shadow: 0 0 3px var(--neon-primary);
+}
+
+.calendar-day:nth-child(3n+3) .task-count {
+    background-color: var(--neon-primary);
+    box-shadow: 0 0 3px var(--neon-primary);
+}
+
+.calendar-day:hover .task-count {
+    background-color: var(--neon-secondary);
+    box-shadow: 0 0 8px var(--neon-secondary);
+    transform: scale(1.1);
+}
+
+.calendar-day.selected .task-count {
+    opacity: 0;
+}
+
+.calendar-day .day-tasks {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all var(--calendar-transition-time) ease;
+}
+
+.calendar-day.selected .day-tasks {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.weekly-task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(18, 18, 18, 0.8);
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 100%;
+    transition: all 0.3s ease;
+    border-left: 3px solid var(--neon-primary-dim);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.calendar-day:nth-child(3n+1) .weekly-task {
+    border-left-color: var(--neon-primary-dim);
+}
+
+.calendar-day:nth-child(3n+2) .weekly-task {
+    border-left-color: var(--neon-primary-dim);
+}
+
+.calendar-day:nth-child(3n+3) .weekly-task {
+    border-left-color: var(--neon-primary-dim);
+}
+
+.weekly-task:hover {
+    background: rgba(37, 37, 37, 0.9);
+    transform: translateX(5px);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+.calendar-day:nth-child(3n+1) .weekly-task:hover {
+    border-left-color: var(--neon-primary);
+    box-shadow: 0 0 8px var(--neon-primary-glow);
+}
+
+.calendar-day:nth-child(3n+2) .weekly-task:hover {
+    border-left-color: var(--neon-primary);
+    box-shadow: 0 0 8px var(--neon-primary-glow);
+}
+
+.calendar-day:nth-child(3n+3) .weekly-task:hover {
+    border-left-color: var(--neon-primary);
+    box-shadow: 0 0 8px var(--neon-primary-glow);
+}
+
+.weekly-task.empty-task {
+    color: var(--text-secondary);
+    justify-content: center;
+    font-style: italic;
+    border-left: 3px solid transparent;
+    text-shadow: 0 0 2px var(--text-secondary);
+}
+
+.weekly-task.empty-task:hover {
+    color: var(--text-primary);
+    text-shadow: 0 0 3px var(--text-primary);
+    border-left-color: var(--neon-primary-dim);
+}
+
+.weekly-task button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    opacity: 0.7;
+    margin-left: 10px;
+}
+
+.weekly-task:hover button {
+    opacity: 1;
+}
+
+.weekly-task button:hover {
+    color: var(--neon-primary);
+    transform: scale(1.2) rotate(15deg);
+    text-shadow: 0 0 5px var(--neon-primary);
+}
+
+.task-input-container {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
